@@ -1,0 +1,77 @@
+{
+  "seed": 20261208,
+  "repeats": 5,
+  "warmups": 1,
+  "python": "3.12.16 (main, Oct 26 2026, 14:10:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "timing": "perf_counter_ns; read and solve timed separately; solve includes sort, predecessor, DP, reconstruction; excludes validation and writing",
+  "memory": "separate tracemalloc run of read+solve; Python tracked allocations, not process RSS",
+  "scale_source": "nested prefixes of supplied stress_100k file; solve only; cached input",
+  "adversarial": "nested [0,i+1) intervals; solve only; three repetitions",
+  "checks": [
+    {
+      "dataset": "sample",
+      "n": 4,
+      "sha256": "f56134ed997ca4159d505fbdeb050e15d1e6d715a64eb8baefd606cdc416f3d6",
+      "dp_value": 11,
+      "selected_count": 3,
+      "feasible": true,
+      "exact_comparison": "bruteforce"
+    },
+    {
+      "dataset": "greedy_counterexample",
+      "n": 4,
+      "sha256": "e07dab9f14089de1049e2b7de5834e1c2fb17a51b38da6883ee720e81308b65d",
+      "dp_value": 11,
+      "selected_count": 2,
+      "feasible": true,
+      "exact_comparison": "bruteforce"
+    },
+    {
+      "dataset": "dense_10k",
+      "n": 10000,
+      "sha256": "539ab07d5d5628a1401f7bb05721ce5b5b22dd7afe81cccb99a91cc147a5e7b7",
+      "dp_value": 21867,
+      "selected_count": 188,
+      "feasible": true,
+      "exact_comparison": "linear DP"
+    },
+    {
+      "dataset": "large_10k",
+      "n": 10000,
+      "sha256": "ef77edc2b0c37e115c0b4177756bf227d3f37eef0d000798ee20c7450e039898",
+      "dp_value": 124839,
+      "selected_count": 1251,
+      "feasible": true,
+      "exact_comparison": "linear DP"
+    },
+    {
+      "dataset": "medium_1k",
+      "n": 1000,
+      "sha256": "46f750fd184c7d36e3d1f9d71d1eb833d18e028f4dd488946241b90c6e90cdf3",
+      "dp_value": 12607,
+      "selected_count": 121,
+      "feasible": true,
+      "exact_comparison": "linear DP"
+    },
+    {
+      "dataset": "sparse_10k",
+      "n": 10000,
+      "sha256": "9c4c7edf37a38dd6bb46357a22b199d0728f2f83bde28e320bb8a42b70134fc6",
+      "dp_value": 503480,
+      "selected_count": 5850,
+      "feasible": true,
+      "exact_comparison": "linear DP"
+    },
+    {
+      "dataset": "stress_100k",
+      "n": 100000,
+      "sha256": "7934f7b2f27f9297aa37fb45dcf8efa617cec57dbf7baa93d7e96c0f589c879b",
+      "dp_value": 1253115,
+      "selected_count": 12460,
+      "feasible": true,
+      "exact_comparison": "proof + feasible certificate only"
+    }
+  ]
+}

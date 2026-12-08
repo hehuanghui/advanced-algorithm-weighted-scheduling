@@ -1,0 +1,9 @@
+n	algorithm	solve_ms_median
+500	dp	0.2738
+500	linear	3.9437
+1000	dp	0.5961
+1000	linear	14.6279
+2000	dp	1.1478
+2000	linear	61.4151
+4000	dp	2.7943
+4000	linear	247.5241

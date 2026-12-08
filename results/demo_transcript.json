@@ -1,0 +1,32 @@
+[
+  {
+    "command": "python main.py schedule --tasks data/sample.tsv --out results/demo_sample.tsv",
+    "stdout": "{\"algorithm\": \"dp\", \"tasks\": 4, \"max_value\": 11, \"selected_count\": 3, \"output\": \"results\\\\demo_sample.tsv\"}",
+    "exit_code": 0
+  },
+  {
+    "command": "python main.py verify --tasks data/sample.tsv --result results/demo_sample.tsv",
+    "stdout": "{\"feasible\": true, \"optimal_by_dp\": true, \"max_value\": 11}",
+    "exit_code": 0
+  },
+  {
+    "command": "python main.py schedule --tasks data/greedy_counterexample.tsv --algorithm greedy --out results/demo_greedy.tsv",
+    "stdout": "{\"algorithm\": \"greedy\", \"tasks\": 4, \"max_value\": 3, \"selected_count\": 3, \"output\": \"results\\\\demo_greedy.tsv\"}",
+    "exit_code": 0
+  },
+  {
+    "command": "python main.py schedule --tasks data/greedy_counterexample.tsv --out results/demo_optimal.tsv",
+    "stdout": "{\"algorithm\": \"dp\", \"tasks\": 4, \"max_value\": 11, \"selected_count\": 2, \"output\": \"results\\\\demo_optimal.tsv\"}",
+    "exit_code": 0
+  },
+  {
+    "command": "python main.py schedule --tasks data/stress_100k/tasks.tsv --out results/demo_stress.tsv",
+    "stdout": "{\"algorithm\": \"dp\", \"tasks\": 100000, \"max_value\": 1253115, \"selected_count\": 12460, \"output\": \"results\\\\demo_stress.tsv\"}",
+    "exit_code": 0
+  },
+  {
+    "command": "python main.py verify --tasks data/stress_100k/tasks.tsv --result results/demo_stress.tsv",
+    "stdout": "{\"feasible\": true, \"optimal_by_dp\": true, \"max_value\": 1253115}",
+    "exit_code": 0
+  }
+]
