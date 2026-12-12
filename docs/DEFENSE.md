@@ -1,29 +1,25 @@
-# 七分钟展示与三分钟问答
+# 五分钟展示与三分钟问答
 
-展示材料为`deliverables/defense.html`，浏览器离线打开，左右方向键或按钮切页，按F进入全屏。字体放大后先确认命令能完整显示。下面是建议发言安排，实际复现后按掌握程度调整。
+使用 deliverables/scheduling.pptx，每页备注有讲稿。第 8 页为隐藏附录。
 
-## 展示流程
+|时间|建议发言人|内容|
+|---|---|---|
+|0:00–1:50|何煌辉|第 1–3 页，问题、反例与动态规划|
+|1:50–3:20|谭灿艺|第 4–5 页，前驱优化、实验与验证|
+|3:20–4:35|朱文哲|第 6 页单击播放 42 秒视频，再切终端现场求解样例|
+|4:35–5:00|朱文哲|第 7 页，适用范围与结论|
+|5:00–8:00|全组|问答|
 
-| 时间 | 建议发言人 | 内容与操作 |
-| --- | --- | --- |
-| 0:00—0:25 | 何煌辉 | 第1页：介绍成员、单设备带收益调度问题 |
-| 0:25—1:05 | 何煌辉 | 第2页：半开区间，反例贪心3、最优11，收益不等于数量 |
-| 1:05—2:15 | 何煌辉 | 第3页：结束时间排序、前驱、递推与回溯；指出手写二分 |
-| 2:15—3:10 | 朱文哲 | 第4页：最优方案两种情况、归纳证明；分步复杂度 |
-| 3:10—4:15 | 谭灿艺 | 第5页：200组独立枚举、9个测试方法、五组正式数据，说明证据边界 |
-| 4:15—5:15 | 谭灿艺 | 第6页：正式实验表，贪心收益比；稀疏不一定二分快、全重叠对抗实验 |
-| 5:15—6:35 | 何煌辉操作、朱文哲说明 | 第7页切到终端：样例求解、打开结果、反例对照、十万任务及verify |
-| 6:35—7:00 | 朱文哲 | 第8页：局限、可复现性、各人实际贡献；结束展示 |
-
-计时紧张时，现场只运行样例和10万任务，反例用已展示数据说明。终端运行本目录下命令，投影字号提前调大；视频作备份，不能代替现场运行。
+在本机提前打开项目目录的 PowerShell，现场只需运行前两行。其余命令用于备用演示。
 
 ## 现场命令
 
+
 ```powershell
-python main.py schedule --tasks data/sample.tsv --out results/live.tsv
+.\.venv\Scripts\python.exe main.py schedule --tasks data/sample.tsv --out results/live.tsv
 Get-Content results/live.tsv
-python main.py schedule --tasks data/stress_100k/tasks.tsv --out results/live_stress.tsv
-python main.py verify --tasks data/stress_100k/tasks.tsv --result results/live_stress.tsv
+.\.venv\Scripts\python.exe main.py schedule --tasks data/stress_100k/tasks.tsv --out results/live_stress.tsv
+.\.venv\Scripts\python.exe main.py verify --tasks data/stress_100k/tasks.tsv --result results/live_stress.tsv
 ```
 
 ## 常见问答

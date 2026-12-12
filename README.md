@@ -4,6 +4,10 @@
 
 工具为一台设备选择互不冲突的任务，使收益总和最大。核心算法为自行编写的二分查找和动态规划，支持恢复具体任务列表；求解运行仅依赖 Python 标准库。项目独立于其他课程仓库。
 
+仓库 https://github.com/hehuanghui/advanced-algorithm-weighted-scheduling
+
+本次答辩使用 deliverables/scheduling.pptx，第 6 页内嵌 42 秒命令回放，备用视频为 deliverables/tool-demo.mp4。展示 5 分钟，问答 3 分钟。材料重建脚本仅重建 PDF、旧版 HTML 与长视频。
+
 ## 快速运行
 
 需要 Python 3.10 或更高版本。在**本目录**打开终端：
@@ -84,7 +88,7 @@ python scripts/demo.py
 | `results/demo_transcript.json` | 视频对应的实际命令及输出 |
 | `docs/REPRODUCE.md` | 三人复现、讲解、贡献确认指南 |
 | `docs/PLAN.md` | 要求对应、分工、验收和推进步骤 |
-| `docs/DEFENSE.md` | 7 分钟展示与 3 分钟问答讲稿 |
+| `docs/DEFENSE.md` | 5 分钟展示与 3 分钟问答讲稿 |
 
 报告和演示可重新生成（核心程序不需要这些依赖）：
 
