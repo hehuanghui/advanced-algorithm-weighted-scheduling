@@ -9,7 +9,7 @@
 3. `python main.py schedule --tasks data/sample.tsv --out results/my_sample.tsv`：打开TSV，核对收益11、数量3、T1/T2/T4，说明端点相接为什么合法。
 4. 分别用 `--algorithm greedy` 和默认DP运行 `data/greedy_counterexample.tsv`：解释3与11的差别。
 5. 运行100,000条数据并用`verify`核验；目标值应为1,253,115，选中12,460条。时间不要求与报告相同。
-6. 打开 `deliverables/report.pdf`、`scheduling.pptx`、`tool-demo.mp4`，逐项核对数字和命令。
+6. 打开 `deliverables/report.pdf`、`02_scheduling-何煌辉谭灿艺朱文哲.pptx`、`tool-demo.mp4`，逐项核对数字和命令。
 
 ## 本机完整复现
 

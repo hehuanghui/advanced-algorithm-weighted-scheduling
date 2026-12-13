@@ -6,7 +6,7 @@
 
 仓库 https://github.com/hehuanghui/advanced-algorithm-weighted-scheduling
 
-本次答辩使用 deliverables/scheduling.pptx，第 6 页内嵌 42 秒本地终端录屏（慢放），备用视频为 deliverables/tool-demo.mp4。展示 5 分钟，问答 3 分钟。录屏已慢放，运行时间以实验记录为准。
+本次答辩使用 deliverables/02_scheduling-何煌辉谭灿艺朱文哲.pptx，第 6 页内嵌 42 秒本地终端录屏（慢放），备用视频为 deliverables/tool-demo.mp4。展示 5 分钟，问答 3 分钟。录屏已慢放，运行时间以实验记录为准。
 
 ## 快速运行
 
@@ -93,7 +93,7 @@ python scripts/demo.py
 
 ## 交付材料
 
-[六页报告](deliverables/report.pdf) · [含视频的答辩 PPT](deliverables/scheduling.pptx) · [实操录屏](deliverables/tool-demo.mp4)
+[六页报告](deliverables/report.pdf) · [含视频的答辩 PPT](deliverables/02_scheduling-何煌辉谭灿艺朱文哲.pptx) · [实操录屏](deliverables/tool-demo.mp4)
 
 可选的材料重建步骤需要 Windows 黑体和 Consolas 字体，也可以配置 SCHEDULER_CJK_FONT 和 SCHEDULER_MONO_FONT 指向本地 TTF 文件。
 

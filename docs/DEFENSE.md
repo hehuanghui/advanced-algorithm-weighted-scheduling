@@ -1,6 +1,6 @@
 # 五分钟展示与三分钟问答
 
-使用 deliverables/scheduling.pptx，每页备注有讲稿。第 8 页为隐藏附录。
+使用 deliverables/02_scheduling-何煌辉谭灿艺朱文哲.pptx，每页备注有讲稿。第 8 页为隐藏附录。
 
 |时间|建议发言人|内容|
 |---|---|---|
