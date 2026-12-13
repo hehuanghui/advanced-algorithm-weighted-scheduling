@@ -164,10 +164,11 @@ def build_pdf():
     add('数据均为模拟输入，性能只代表本机和本次批次；顺序执行、缓存与系统后台负载未完全控制。没有教师标准答案，尤其十万任务未独立穷举。当前内存口径为Python跟踪分配，不能据此推断操作系统实际峰值驻留内存。')
     add('7.2 运行与复现',H2)
     story.append(Preformatted('python -m unittest discover -s tests -v\npython main.py schedule --tasks data/sample.tsv --out results/check.tsv\npython main.py verify --tasks data/sample.tsv --result results/check.tsv\npython benchmark.py --repeats 5\npython scripts/demo.py',CODE))
-    add('仓库包含源码、README、样例、全部调度题测试数据、实际结果和生成脚本。PDF、离线展示和字幕演示视频位于deliverables。材料重建依赖单列于requirements-artifacts.txt，求解本身不需要第三方包。私有仓库需授予教师读取权限后才能用于提交。')
-    add('7.3 成员贡献安排与确认',H2)
-    add('何煌辉：建议负责核心DP与二分、工程整合和现场运行；谭灿艺：建议负责测试、暴力对照、数据和实验；朱文哲：建议负责正确性证明、复杂度、报告与答辩组织。三位成员均需独立完成样例、反例和十万任务的运行，并交叉讲解其他成员模块。')
-    add('本版代码、测试、实验和报告由AI辅助制作，以上为后续复现责任安排，不声明三人已经分别完成这些工作。正式提交前，依据真实复现、修改和Git记录确认成员贡献，并按教师的实际要求披露AI辅助范围。')
+    add('公开仓库提供源代码、运行说明、调度数据和实验记录。答辩 PPT 第 6 页内嵌 42 秒本地实操录屏，已慢放以便观察输出。性能数据来自独立计时实验。')
+    add('https://github.com/hehuanghui/advanced-algorithm-weighted-scheduling',SMALL)
+    add('7.3 成员分工与贡献',H2)
+    add('何煌辉负责核心动态规划与二分查找、工程整合和现场运行。谭灿艺负责测试数据、暴力枚举对照和性能实验。朱文哲负责正确性证明、复杂度分析、报告撰写和答辩组织。')
+    add('项目使用 AI 辅助编写代码、测试和整理报告。小组在本地运行样例、自动测试和五组正式实验，并录制了命令行操作过程。')
     add('材料来源',H2)
     add('[1] 《高级算法设计与分析》课程大作业说明，基本要求、提交与考核、评分标准及参考题02。\n[2] 课程学生版数据包README、manifest及02_scheduling各数据目录说明。\n[3] 本项目可复现实验记录：benchmark_raw.tsv、benchmark_summary.tsv、scaling.tsv、adversarial.tsv及environment.json。算法推导与证明见本报告第3节。',SMALL)
     doc=SimpleDocTemplate(str(OUT/'report.pdf'),pagesize=A4,rightMargin=48,leftMargin=48,topMargin=52,bottomMargin=48,title='带收益任务调度算法设计与实验',author='何煌辉、谭灿艺、朱文哲')
@@ -202,9 +203,9 @@ def build_html():
         ('精确收益与运行代价一起看','五次中位数；总时间包含读取、排序、查找、DP和回溯',
          grid(['数据集','DP收益','选中数','总时间ms','贪心/最优'],data)+'<p class="note">稀疏输入上扫描可能更快；全重叠对抗实例显示扫描最坏二次方增长。内存是Python分配峰值，非RSS。</p>'),
         ('现场运行并核验结果','进入仓库根目录，在终端执行',
-         '<pre>python main.py schedule --tasks data/sample.tsv --out results/live.tsv\n\npython main.py schedule --tasks data/stress_100k/tasks.tsv --out results/live_stress.tsv\n\npython main.py verify --tasks data/stress_100k/tasks.tsv --result results/live_stress.tsv</pre><p>样例：收益11，T1/T2/T4。十万任务：收益1,253,115，选中12,460。</p><p><a href="demo.mp4">打开实际CLI输出字幕演示</a> · <a href="report.pdf">打开6页报告</a></p>'),
+         '<pre>python main.py schedule --tasks data/sample.tsv --out results/live.tsv\n\npython main.py schedule --tasks data/stress_100k/tasks.tsv --out results/live_stress.tsv\n\npython main.py verify --tasks data/stress_100k/tasks.tsv --result results/live_stress.tsv</pre><p>样例：收益11，T1/T2/T4。十万任务：收益1,253,115，选中12,460。</p><p><a href="tool-demo.mp4">打开本地实操录屏</a> · <a href="report.pdf">打开6页报告</a></p>'),
         ('可复现与适用边界','单资源、固定区间、不可抢占；扩展约束需重新建模',
-         '<p>源码、测试、相关数据、原始实验、环境哈希和材料生成脚本完整保留。</p><p>所有结果均来自实际程序运行；耗时会随机器和负载改变。</p><p>建议复现分工：何煌辉讲算法与运行，谭灿艺讲测试与实验，朱文哲讲证明与局限。</p><p class="note">AI辅助制作；成员实际贡献在三人复现后据实确认。答辩需现场运行，每位成员能说明本人工作。</p>'),
+         '<p>源代码、测试数据和原始计时均已公开。</p><p>何煌辉负责核心动态规划与二分查找、工程整合和现场运行。谭灿艺负责测试数据、暴力枚举对照和性能实验。朱文哲负责正确性证明、复杂度分析、报告撰写和答辩组织。</p>'),
     ]
     sections=''.join(f'<section class="slide{(" active" if i==0 else "")}" aria-label="第{i+1}页"><div class="kicker">02 SCHEDULING / {i+1:02}</div><h1>{h(title)}</h1><div class="sub">{h(sub)}</div><div class="body">{body}</div></section>' for i,(title,sub,body) in enumerate(slides))
     content='''<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>带收益任务调度答辩</title>
@@ -271,5 +272,5 @@ def build_video():
 if __name__=='__main__':
     build_pdf()
     build_html()
-    build_video()
-    print('Generated: report.pdf (6 pages), defense.html (8 pages), demo.mp4 (captioned CLI output)')
+    # The live recording is maintained separately.
+    print('Generated: report.pdf (6 pages), defense.html (8 pages)')

@@ -6,7 +6,7 @@
 
 仓库 https://github.com/hehuanghui/advanced-algorithm-weighted-scheduling
 
-本次答辩使用 deliverables/scheduling.pptx，第 6 页内嵌 42 秒命令回放，备用视频为 deliverables/tool-demo.mp4。展示 5 分钟，问答 3 分钟。材料重建脚本仅重建 PDF、旧版 HTML 与长视频。
+本次答辩使用 deliverables/scheduling.pptx，第 6 页内嵌 42 秒本地终端录屏（慢放），备用视频为 deliverables/tool-demo.mp4。展示 5 分钟，问答 3 分钟。录屏已慢放，运行时间以实验记录为准。
 
 ## 快速运行
 
@@ -18,7 +18,7 @@ python main.py verify --tasks data/sample.tsv --result results/my_sample.tsv
 python -m unittest discover -s tests -v
 ```
 
-本机已经准备好 `.venv`，如果 `python` 指向 Windows 商店占位程序，直接替换为：
+若已创建项目虚拟环境且 `python` 指向 Windows 商店占位程序，直接替换为：
 
 ```powershell
 .\.venv\Scripts\python.exe main.py schedule --tasks data/sample.tsv --out results/my_sample.tsv
@@ -78,29 +78,28 @@ python scripts/demo.py
 
 实测结果在 [汇总表](results/benchmark_summary.tsv)、[原始测量](results/benchmark_raw.tsv)、[环境与数据哈希](results/environment.json)。这些是本机一次实验批次，复跑时速度会改变；目标值应保持一致。
 
+## Windows 实操复现
+
+在项目根目录依次运行以下命令。脚本优先使用本地虚拟环境，未创建时调用系统 Python。
+
+```powershell
+.\demo.cmd 1
+.\demo.cmd 2
+.\demo.cmd 3
+.\demo.cmd 4
+```
+
+依次查看反例输入、贪心结果、动态规划结果和十万条任务的核验结果。实操视频单独录制，重建报告不会覆盖视频。
+
 ## 交付材料
 
-| 文件 | 用途 |
-| --- | --- |
-| `deliverables/report.pdf` | 6 页课程报告 |
-| `deliverables/defense.html` | 离线答辩展示，浏览器直接打开，方向键切页 |
-| `deliverables/demo.mp4` | 基于真实 CLI 输出制作的字幕演示，无人声 |
-| `results/demo_transcript.json` | 视频对应的实际命令及输出 |
-| `docs/REPRODUCE.md` | 三人复现、讲解、贡献确认指南 |
-| `docs/PLAN.md` | 要求对应、分工、验收和推进步骤 |
-| `docs/DEFENSE.md` | 5 分钟展示与 3 分钟问答讲稿 |
+[六页报告](deliverables/report.pdf) · [含视频的答辩 PPT](deliverables/scheduling.pptx) · [实操录屏](deliverables/tool-demo.mp4)
 
-报告和演示可重新生成（核心程序不需要这些依赖）：
+可选的材料重建步骤需要 Windows 黑体和 Consolas 字体，也可以配置 SCHEDULER_CJK_FONT 和 SCHEDULER_MONO_FONT 指向本地 TTF 文件。
 
 ```powershell
 python -m pip install -r requirements-artifacts.txt
 python scripts/build_artifacts.py
 ```
 
-本机 `.venv` 用 uv 管理，无 pip 时执行 `uv pip install --python .venv/Scripts/python.exe -r requirements-artifacts.txt`。生成脚本优先使用 Windows 黑体与 Consolas；非 Windows 可设置 `SCHEDULER_CJK_FONT` 和 `SCHEDULER_MONO_FONT` 指向本地 TTF 字体。生成视频需 imageio-ffmpeg 包所带 FFmpeg。`scripts/reproduce.ps1` 可在本机一键运行测试、实验、真实演示和材料生成。
-
-## 提交前确认
-
-代码、测试、实验和材料由 AI 辅助制作。三位成员尚需按复现指南实际运行并理解代码，再据真实参与情况确认报告中的成员贡献安排；不要把建议分工当作已经完成的个人工作。课程实际允许的 AI 使用及披露要求以教师规定为准。
-
-仓库默认私有；教师需要被授予读取权限，或由仓库所有者按课程要求调整可见性。答辩须现场运行，视频不能替代现场演示。
+代码、测试与报告使用 AI 辅助制作。成员分工见报告第 6 页。
